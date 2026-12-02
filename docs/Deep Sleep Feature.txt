@@ -1,0 +1,14 @@
+Deep Sleep Feature
+==================
+
+The current implementation has a keep alive feature, where the Wemos D1 Mini subscribes a topic on MQTT
+and drive an 'Alive' gpio output.
+
+I would like to now modify this 'keep alive' feature as follows:-
+#1.	Remove the 'Alive' gpio Output
+#2.	Retain the MQTT function but now the action on loss of keep alive is turn off the servo power (SERVO_POWER_PIN) and place the Wemos into deep sleep for 30 seconds
+#3.	Add a new gpio digital input POWER_ON which will be used to detect the presence of power supply (Active High)
+#4.	In the Setup function, check for the presence of POWER_ON. If it is not present then enter Deep Sleep for 30 seconds, otherwise continue the startup sequence as now
+
+Update and compile the revised software
+Update the project documentation (ReadMe)

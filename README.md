@@ -58,10 +58,10 @@ Publish keep-alives without the MQTT retain flag: a retained message could
 otherwise reset the timer on reconnection even after the sender has stopped.
 The timeout is checked by the main loop, so blocking network operations can
 delay it.
-It publishes the raw A0 ADC reading (0–1023) as decimal text to
-`track/sensor/node2B/Battery` once per minute while MQTT is connected. Battery
-voltage scaling is not yet defined: use an appropriate voltage divider and
-respect the board's A0 input limits.
+It publishes the battery voltage in volts as decimal text with two decimal
+places to `track/sensor/node2B/Battery` once per minute while MQTT is connected.
+The A0 reading is scaled by 0.005122 V per ADC count (781 counts at 4 V).
+Use an appropriate voltage divider and respect the board's A0 input limits.
 
 ## Clone, build and upload
 

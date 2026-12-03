@@ -232,7 +232,7 @@ void loop() {
   now = millis();
   if (now - lastBatteryPublish >= batteryIntervalMs) {
     char battery[6];
-    snprintf(battery, sizeof(battery), "%d", analogRead(A0));
+    dtostrf(analogRead(A0) * 0.005122f, 0, 2, battery);
     mqtt.publish(batteryTopic, battery);
     lastBatteryPublish = now;
   }

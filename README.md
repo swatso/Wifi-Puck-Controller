@@ -58,10 +58,23 @@ Publish keep-alives without the MQTT retain flag: a retained message could
 otherwise reset the timer on reconnection even after the sender has stopped.
 The timeout is checked by the main loop, so blocking network operations can
 delay it.
-It publishes the battery voltage in volts as decimal text with two decimal
-places to `track/sensor/node2B/Battery` once per minute while MQTT is connected.
-The A0 reading is scaled by 0.005122 V per ADC count (781 counts at 4 V).
-Use an appropriate voltage divider and respect the board's A0 input limits.
+Once per minute while MQTT is connected, it publishes the battery voltage in
+volts as decimal text with two decimal places to
+`track/sensor/node2B/Battery`, the node uptime in whole minutes as an integer to
+`track/sensor/node2B/UpTime`, and the Wi-Fi RSSI in dBm as an integer to
+`track/sensor/node2B/RSSI`. It also publishes the integer `nodeStatus` as
+decimal text to `track/sensor/node2B/Status` once per minute, on connection,
+and whenever `setNodeStatus()` changes it. Status `2` means Good and is set at
+the end of setup; status `0` means offline and is sent as the MQTT Last Will.
+Status messages and the Last Will are not retained. A status change made while
+disconnected is published after reconnection. The integer `nodeError` is
+published as decimal text to `track/sensor/node2B/Error` once per minute, on
+connection, and whenever `setNodeError()` changes it. It is set to `0` at the
+end of setup. Error messages are not retained, and changes made while
+disconnected are published after reconnection.
+
+The A0 reading is scaled by 0.005122 V per ADC count (781 counts at 4 V). Use an
+appropriate voltage divider and respect the board's A0 input limits.
 
 ## Clone, build and upload
 
